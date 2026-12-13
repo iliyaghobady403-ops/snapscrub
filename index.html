@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SnapScrub — Remove EXIF & GPS Location from Photos Offline · Blur Faces & Plates (Free PWA)</title>
+<meta name="description" content="SnapScrub is a free, open-source, 100% on-device photo privacy app. See every hidden EXIF tag and GPS location in your photo, strip metadata losslessly, finger-blur faces, license plates and text, compress to JPEG/WebP and share — no upload, no app store, works offline on iPhone and Android.">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SnapScrub">
+<meta property="og:title" content="SnapScrub — your photos are leaking your location">
+<meta property="og:description" content="See & strip EXIF/GPS, blur faces and plates, compress and share. 100% on-device, offline PWA.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iliyaghobady403-ops.github.io/snapscrub/">
+<meta property="og:image" content="https://iliyaghobady403-ops.github.io/snapscrub/docs/screenshots/mobile-hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="qyyur (https://t.me/qyyur)">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="icon.svg" alt="">
+  <h1>SnapScrub</h1>
+  <span class="pill live">● On-device</span>
+  <span class="sp"></span>
+  <label class="btn sm primary" for="file">Open photo</label>
+  <input type="file" id="file" accept="image/*" hidden>
+</header>
+<main>
+  <div class="desk2">
+    <div class="stage card" id="stage">
+      <canvas id="cv" aria-label="Photo"></canvas>
+      <div class="badge" id="badge"></div>
+      <div class="fname small dim" id="fname"></div>
+    </div>
+    <div>
+      <section class="panel on" id="p-inspect">
+        <div class="card risk" id="riskCard">
+          <div class="row"><div class="ring" id="ring"><span id="score"></span></div><div class="grow"><h3 id="riskTitle"></h3><div class="small muted" id="riskSub"></div></div></div>
+        </div>
+        <div class="card gps" id="gpsCard" hidden>
+          <h2>📍 Exact location inside this photo</h2>
+          <div class="map" id="map"><i id="pin"></i></div>
+          <div class="kv"><span class="muted">Coordinates</span><b class="mono" id="coords"></b></div>
+          <div class="kv"><span class="muted">Altitude</span><b id="alt"></b></div>
+          <a class="small" id="mapLink" target="_blank" rel="noopener">Open in OpenStreetMap ↗</a>
+        </div>
+        <div class="card"><h2>Hidden metadata</h2><div id="tags"></div></div>
+        <button class="btn primary block" id="scrubNow">🧽 Scrub it — remove all metadata</button>
+      </section>
+
+      <section class="panel" id="p-redact">
+        <div class="card">
+          <h2>Finger redaction</h2>
+          <p class="small muted" style="margin-top:0">Paint over faces, plates, screens or addresses on the photo.</p>
+          <div class="seg" id="modeSeg"><button data-m="pixel" class="on">▦ Pixelate</button><button data-m="blur">◌ Blur</button><button data-m="bar">█ Black</button></div>
+          <label class="f">Brush size <span id="brushLbl"></span></label>
+          <input type="range" id="brush" min="12" max="160" value="56">
+          <div class="row" style="margin-top:8px"><button class="btn grow" id="undo">↶ Undo</button><button class="btn grow" id="resetEd">Reset</button></div>
+        </div>
+      </section>
+
+      <section class="panel" id="p-export">
+        <div class="card">
+          <h2>Export clean copy</h2>
+          <div class="seg" id="fmtSeg"><button data-f="image/jpeg" class="on">JPEG</button><button data-f="image/webp">WebP</button><button data-f="image/png">PNG</button><button data-f="lossless">Lossless</button></div>
+          <div id="lossyOpts">
+            <label class="f">Quality <span id="qLbl"></span></label><input type="range" id="quality" min="40" max="100" value="85">
+            <label class="f">Max size <span id="dimLbl"></span></label><input type="range" id="maxDim" min="320" max="4096" step="16" value="2048">
+          </div>
+          <p class="small muted" id="losslessNote" hidden>Lossless removes metadata blocks without re-encoding a single pixel (redactions are not applied in this mode).</p>
+          <div class="sizes"><div><span class="dim small">Original</span><b id="sizeIn"></b></div><div class="arrow">→</div><div><span class="dim small">Clean</span><b id="sizeOut">…</b></div></div>
+          <div class="verify" id="verify"></div>
+          <div class="row" style="margin-top:12px"><button class="btn primary grow" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> Share clean photo</button><button class="btn" id="saveBtn">Save</button></div>
+        </div>
+      </section>
+
+      <section class="panel" id="p-about">
+        <div class="card">
+          <h3>Why SnapScrub?</h3>
+          <p class="muted small">Phone photos carry hidden EXIF data: exact GPS coordinates of your home, the time, your phone model and even its serial number. Many apps and chats keep it. SnapScrub shows you what's inside and removes it — <b>entirely on your device</b>. No upload, no account, no tracking; it even works in airplane mode.</p>
+          <div class="kv"><span class="muted">Reads</span><b>JPEG · PNG · WebP (EXIF, GPS, XMP, IPTC, comments)</b></div>
+          <div class="kv"><span class="muted">Network</span><b>None — zero uploads</b></div>
+          <div class="kv"><span class="muted">Engine</span><b>Own binary EXIF parser, no libraries</b></div>
+        </div>
+        <div class="card"><h2>Add to Home Screen</h2><ol class="steps small"><li><b>iPhone (Safari):</b> Share ↑ → <i>Add to Home Screen</i></li><li><b>Android (Chrome):</b> ⋮ → <i>Install app</i></li></ol></div>
+      </section>
+      <p class="credit">100% on-device · Created by <a href="https://t.me/qyyur" target="_blank" rel="noopener">@qyyur</a> · <a href="https://github.com/iliyaghobady403-ops/snapscrub" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </div>
+</main>
+<nav class="tabs" id="tabs">
+  <button class="on" data-tab="inspect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Inspect</button>
+  <button data-tab="redact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg>Redact</button>
+  <button data-tab="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Export</button>
+  <button data-tab="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

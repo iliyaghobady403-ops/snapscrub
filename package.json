@@ -1,0 +1,34 @@
+{
+  "name": "snapscrub",
+  "version": "1.0.0",
+  "description": "Free offline photo privacy PWA: view & remove EXIF/GPS location, blur faces and plates, compress and share. No upload.",
+  "type": "module",
+  "license": "MIT",
+  "author": "qyyur (https://t.me/qyyur)",
+  "homepage": "https://iliyaghobady403-ops.github.io/snapscrub/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iliyaghobady403-ops/snapscrub.git"
+  },
+  "keywords": [
+    "pwa",
+    "mobile-first",
+    "offline-first",
+    "privacy-first",
+    "exif",
+    "exif-remover",
+    "gps",
+    "metadata-removal",
+    "photo-privacy",
+    "image-compression",
+    "web-share-api"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "smoke": "node scripts/smoke.mjs",
+    "start": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "SnapScrub — Photo Privacy Studio",
+  "short_name": "SnapScrub",
+  "description": "See and remove EXIF/GPS from photos, blur faces and plates, compress and share. 100% on-device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": [
+    "photo",
+    "utilities",
+    "security"
+  ],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

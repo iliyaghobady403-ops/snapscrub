@@ -13,7 +13,7 @@ a{color:var(--accent)}
 .iconbtn svg{width:20px;height:20px}
 main{max-width:720px;margin:0 auto;padding:14px 14px 28px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px}
-.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;font-weight:650}
+.card h2{font-size:15px;letter-spacing:-.01em;margin:0 0 10px;font-weight:650}
 .card h3{margin:0 0 6px;font-size:16px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;background:rgba(9,9,11,.9);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--line);padding:6px 8px calc(6px + var(--sb))}
 .tabs button{flex:1;max-width:120px;background:none;border:0;color:var(--dim);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;min-height:52px;cursor:pointer;font-family:inherit}
@@ -21,7 +21,7 @@ main{max-width:720px;margin:0 auto;padding:14px 14px 28px}
 .tabs button.on{color:var(--accent)}
 .btn{appearance:none;border:1px solid var(--line);background:#27272a;color:var(--text);border-radius:14px;padding:12px 16px;font-weight:650;font-size:15px;min-height:48px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn:active{transform:scale(.98)}
-.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;border-color:transparent}
+.btn.primary{background:var(--accent);color:#000;border-color:transparent}
 .btn.ghost{background:transparent}
 .btn.danger{color:var(--danger)}
 .btn.block{width:100%}

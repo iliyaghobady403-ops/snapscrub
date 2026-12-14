@@ -1,5 +1,5 @@
 // snapscrub service worker — offline-first app shell
-const CACHE = "snapscrub-v1.0.0";
+const CACHE = "snapscrub-v1.0.1";
 const ASSETS = ["./","./index.html","./styles.css","./app.js","./src/exif.js","./manifest.json","./icon.svg","./icon-maskable.svg"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

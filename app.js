@@ -83,7 +83,7 @@ function renderInspect() {
   let html = Object.entries(groups).map(([gname, list]) => '<div class="grp">' + esc(gname) + "</div>" + list.map((t) => '<div class="tg"><span class="dot" style="background:' + RC[t.risk] + '"></span><span class="n">' + esc(t.name) + '</span><span class="v">' + esc(formatValue(t)).slice(0, 120) + "</span></div>").join("")).join("");
   if (m.xmp) html += '<div class="tg"><span class="dot" style="background:#fb923c"></span><span class="n">XMP packet</span><span class="v">Adobe/editing history</span></div>';
   if (m.comment) html += '<div class="tg"><span class="dot" style="background:#fbbf24"></span><span class="n">Comment</span><span class="v">' + esc(m.comment).slice(0, 120) + "</span></div>";
-  $("#tags").innerHTML = html || '<p class="muted small" style="margin:0">No EXIF, GPS, XMP or comment blocks found. 🎉</p>';
+  $("#tags").innerHTML = html || '<p class="muted small" style="margin:0">No EXIF, GPS, XMP or comment blocks found.</p>';
 }
 $("#scrubNow").onclick = () => go("export");
 
